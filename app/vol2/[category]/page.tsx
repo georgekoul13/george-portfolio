@@ -55,18 +55,15 @@ export function generateStaticParams() {
 }
 
 /**
- * The category's own line, not the site's. `lead` is already written for
- * each one and says what the work in it actually is — which is what a search
- * result for "product designer greece" needs to show.
+ * The category's own `description`, not the site's and not the visible
+ * `lead`: a search result has to say who George is and what the work is.
  */
 export function generateMetadata({ params }: { params: { category: string } }): Metadata {
   const category = CATEGORIES[params.category as CategorySlug];
   if (!category) return {};
   return seoPage({
     title: `${category.label} design`,
-    /* `lead` is optional in the model; `intro` is the one every category
-       has, so it is the fallback rather than a generic sentence. */
-    description: category.lead ?? category.intro,
+    description: category.description,
     path: `/${params.category}`,
   });
 }

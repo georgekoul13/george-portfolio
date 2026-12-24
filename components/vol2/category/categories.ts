@@ -52,6 +52,13 @@ export interface Category {
    * if they do not sound like him.
    */
   lead?: string;
+  /**
+   * What Google and link previews show. Never drawn on the page — `lead` is
+   * the visible line. Every category calls George the same thing, "product
+   * and visual designer", so two results never disagree about who he is;
+   * only the work changes. Keep under ~155 characters.
+   */
+  description: string;
   /** the words that arrive as beats rather than a plain wipe */
   beats: string[];
   /**
@@ -73,6 +80,8 @@ export const CATEGORIES: Record<CategorySlug, Category> = {
     headline: 'DESIGNING PRODUCTS, DESIGNING EXPERIENCES, DESIGNING HABITS AND SOMETHING ELSE',
     intro: 'Designing habits, experiences & products.',
     lead: 'Research, flows and interfaces — the unglamorous half of design, done properly.',
+    description:
+      "I'm George Koulouris, a product and visual designer in Greece. I design apps and platforms for insurance, AI and music, from UX flows to final UI.",
     beats: ['PRODUCTS', 'EXPERIENCES', 'HABITS'],
     /* `insurance-product-flows` is gone: it lost its place when the Wallbid
        apps page was dropped, and it is not one of the nineteen George
@@ -97,6 +106,8 @@ export const CATEGORIES: Record<CategorySlug, Category> = {
     headline: 'DESIGNING COVERS, DESIGNING MARKS, DESIGNING LETTERS AND SOMETHING ELSE',
     intro: 'Designing covers, marks & letters.',
     lead: 'Covers, marks and layouts. Mostly type, mostly restraint.',
+    description:
+      "I'm George Koulouris, a product and visual designer in Greece. Here are my logos and brand identities for therapists, and a book cover.",
     beats: ['COVERS', 'MARKS', 'LETTERS'],
     /* `maria-fitsopoulou` is paused — George: *"I'm thinking of posing maria
        and primer for now cuz i don't have time to create all that mock ups."* */
@@ -110,6 +121,8 @@ export const CATEGORIES: Record<CategorySlug, Category> = {
     headline: 'DRAWING WORLDS, DRAWING POSTERS, DRAWING IDENTITIES AND SOMETHING ELSE',
     intro: 'Drawing worlds, posters & identities.',
     lead: 'Posters, identities and illustrated worlds — the briefs that say “have fun with it”.',
+    description:
+      "I'm George Koulouris, a product and visual designer in Greece. I make festival posters, illustrations and typefaces, including a full tarot deck.",
     beats: ['WORLDS', 'POSTERS', 'IDENTITIES'],
     /* `athens-goes-mayan` is not one of the nineteen, and `custom-typefaces`
        was the two typefaces as one project — they are separate pages now, and
