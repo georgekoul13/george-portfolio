@@ -409,21 +409,59 @@ html[data-nav-open] [data-header-rule] {
     grid-area: mark;
   }
 
-  /* Room to climb. A category hero is taller than a phone by design —
-     262:5841 is 1161 against an 844 screen — but only by about 58px, which
-     is less than the menu is tall: the last line of the title finished its
-     travel still sitting under the burger. George: *"give a bit scrolling
-     area to the category hero, so if the burger sits on the text the text
-     will move upwards and the user can read it before the panel comes."*
-     
-     Extra bottom padding is the lever, because the panel's overscroll
-     carries its content up by exactly the amount the content overflows the
-     screen. 120 buys the line a clear pass above the menu, and the panel's
-     `tailRun` then holds it there before the next one arrives.
+  /* THE FIRST SCREEN FITS, AND THE MENU HAS ITS OWN ROOM IN IT.
 
-     `[data-has-mark]` only: the home base has no overflow at all and must
-     keep none — everything in it has to be visible without scrolling. */
-  [data-base-body][data-has-mark] {
-    padding-bottom: calc(var(--base-pad-y) + 120px);
+     The drawing used to be a fixed 434 tall, so on any screen shorter than
+     the design's the line under it slid beneath the floating menu — 60px on
+     a 390 x 844 frame and 240 on the ~664 Safari really leaves an iPhone.
+     The answer had been 120px of extra scroll, so the reader could move the
+     line clear; it worked, but the page still OPENED on covered text.
+
+     So the drawing is the one thing that gives. The words keep their size,
+     the bottom padding is exactly what the menu occupies plus 20 of air, and
+     the figure's row is whatever is left between them.
+
+     `svh`, not the section's `lvh`: the menu sits on the bottom of what is
+     visible NOW, with the toolbar showing, and that is what the text has to
+     clear. The section keeps its `lvh`, so the cream still covers once the
+     toolbar goes.
+
+     The 100 floor is for a phone on its side, where nothing can fit. There
+     the screen overflows and scrolls, and the same padding means it comes to
+     rest with the text above the menu rather than under it. */
+  [data-base-body] {
+    flex: none;
+    min-height: calc(100svh - var(--ticker-h));
+    grid-template-rows: auto minmax(100px, 1fr) auto;
+    /* gives a little back on a short screen, where the drawing needs it */
+    padding-top: clamp(24px, 5.7svh, var(--base-pad-y));
+    padding-bottom: calc(var(--menu-bottom) + 32px + 20px);
   }
+  [data-base-body][data-has-mark] { row-gap: clamp(16px, 3.6svh, 56px); }
+
+  /* Out of flow, so the row is sized by the space and not by the drawing.
+     The canvas is the narrow one (326 x 434) at every width here. */
+  [data-base-figure] {
+    position: relative;
+    align-self: stretch;
+  }
+  [data-base-figure] [data-avatar] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    height: 100%;
+    max-width: 100% !important;
+    max-height: 434px;
+    aspect-ratio: 326 / 434 !important;
+  }
+  [data-base-figure] [data-avatar-fig] {
+    width: 87.87% !important;
+    margin-left: -43.935% !important;
+  }
+}
+
+/* a tablet has the room for the bigger drawing it always had */
+@media (min-width: 600px) and (max-width: 899px) {
+  [data-base-figure] [data-avatar] { max-height: 534px; }
 }
