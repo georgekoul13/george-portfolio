@@ -114,8 +114,15 @@ export default function ProjectGate({ children }: { children: React.ReactNode })
        when the screen is actually the reader's does `ready` flip and the
        entrances run. The content was parked at mount, so there is nothing
        un-parked to flash in between. */
+    /* ONCE. Two things call this — the first screen arriving, and the cap —
+       and the cap used to fire regardless: every page re-ran the whole exit
+       at 3.5s, so `ScrollTrigger.refresh()` rebuilt every pin about 4.7s in,
+       under a reader who was already scrolling. */
+    let released = false;
     const release = () => {
-      if (!live) return;
+      if (!live || released) return;
+      released = true;
+      clearTimeout(cap);
       free();
       setLeaving(true);
       window.setTimeout(() => {
